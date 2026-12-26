@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sovereign Vault AI — 100% Offline Legal Video, Audio &amp; Record Forensics</title>
+  <meta name="description" content="Air-gapped legal video, audio, CCTV, and written report forensics running 100% offline straight off a USB 3.2 drive on an everyday Windows PC. Zero cloud uploads. ABA Formal Opinion 512 ready." />
+  <style>
+    :root {
+      --bg: #070e1a;
+      --bg2: #0c1729;
+      --panel: #112038;
+      --panel2: #162947;
+      --border: #1f3659;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --teal: #00d4c8;
+      --teal-dark: #009e94;
+      --gold: #f5b731;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #102342 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 14, 26, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+    .brand:hover { text-decoration: none; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--teal), #0077b6);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; color: #04131c; letter-spacing: 0.5px;
+      box-shadow: 0 0 18px rgba(0, 212, 200, 0.3);
+    }
+    .brand-txt strong { display: block; font-size: 15px; letter-spacing: 0.4px; }
+    .brand-txt span { display: block; font-size: 11px; color: var(--teal); letter-spacing: 0.5px; }
+    nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    nav a { color: #cbd5e1; font-size: 13.5px; font-weight: 600; }
+    nav a:hover { color: var(--teal); text-decoration: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: none; transition: transform 0.12s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #e09c19);
+      color: #09131f;
+      box-shadow: 0 6px 22px rgba(245, 183, 49, 0.25);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal), #00a89d);
+      color: #03151d;
+      box-shadow: 0 6px 22px rgba(0, 212, 200, 0.22);
+    }
+    .btn-outline {
+      background: rgba(17, 32, 56, 0.75);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--teal); color: #fff; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* Container & Sections */
+    .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    img, input, select, textarea { max-width: 100%; }
+    section { padding: 64px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--teal); background: rgba(0, 212, 200, 0.1);
+      border: 1px solid rgba(0, 212, 200, 0.35);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* Hero */
+    .hero { padding: 54px 0 64px 0; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .hero-grid > * { min-width: 0; }
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p.lead {
+      font-size: 16.5px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 560px;
+    }
+    .trust-pill {
+      background: rgba(17, 32, 56, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.3px;
+      color: #cbd5e1;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    }
+    .trust-pill strong { color: var(--teal); font-size: 13px; }
+    .hero-visual {
+      background: linear-gradient(145deg, rgba(0, 212, 200, 0.14), rgba(245, 183, 49, 0.12));
+      border: 1px solid rgba(0, 212, 200, 0.32);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-visual img {
+      width: 100%; height: auto; display: block; border-radius: 10px;
+    }
+
+    /* Section Headings */
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px auto; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 10px; color: #fff; }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Cards Grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 16px; color: #fff; margin-bottom: 8px; }
+    .card p { font-size: 13.8px; color: #cbd5e1; }
+    .icon-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(0, 212, 200, 0.12); border: 1px solid rgba(0, 212, 200, 0.32);
+      color: var(--teal); font-size: 18px; margin-bottom: 12px;
+    }
+    .icon-badge.gold {
+      background: rgba(245, 183, 49, 0.12); border-color: rgba(245, 183, 49, 0.35); color: var(--gold);
+    }
+
+    /* Band Background */
+    .band {
+      background: linear-gradient(180deg, rgba(12, 23, 41, 0.92), rgba(10, 20, 36, 0.96));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Sample Case Proof */
+    .proof-box {
+      background: linear-gradient(135deg, #10243f, #0d1d34);
+      border: 1px solid rgba(0, 212, 200, 0.38);
+      border-radius: 14px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .proof-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 22px 0; }
+    .stat {
+      background: rgba(7, 14, 26, 0.65); border: 1px solid var(--border); border-radius: 9px;
+      padding: 12px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 20px; color: var(--gold); }
+    .stat span { font-size: 11.5px; color: var(--muted); }
+
+    /* Pricing */
+    .price-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      background: linear-gradient(180deg, #152b4a, #102139);
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 40px rgba(245, 183, 49, 0.14);
+    }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 4px; margin-bottom: 10px;
+      background: rgba(0, 212, 200, 0.15); color: var(--teal);
+    }
+    .price-card.featured .tag { background: rgba(245, 183, 49, 0.2); color: var(--gold); }
+    .price-val { font-size: 34px; font-weight: 800; color: #fff; margin: 6px 0; }
+    .price-val small { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; margin: 16px 0 22px 0; }
+    .price-list li {
+      font-size: 13.5px; color: #dbeafe; padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .price-list li::before { content: "✓ "; color: var(--teal); font-weight: 800; }
+
+    /* Request Form */
+    .form-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; }
+    .field input, .field select, .field textarea {
+      background: #081120;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(0, 212, 200, 0.07); border: 1px solid rgba(0, 212, 200, 0.25);
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; color: #dbeafe;
+    }
+    .check-row input { margin-top: 3px; accent-color: var(--teal); width: 16px; height: 16px; }
+
+    /* Unlock Box */
+    .unlock-box {
+      background: linear-gradient(135deg, #10233d, #0b182b);
+      border: 1px solid rgba(245, 183, 49, 0.35);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .step-card {
+      background: rgba(7, 14, 26, 0.65); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .step-num {
+      display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--gold); color: #08121f; font-weight: 800; font-size: 13px;
+      align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 44px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot-inner {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; align-items: flex-start;
+    }
+    .disclaimer {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 11.8px; color: #64748b;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .proof-box, .grid-4, .grid-3, .grid-2, .steps-3 { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .proof-stats { grid-template-columns: 1fr; }
+      nav { gap: 12px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 15px; }
+      .nav-inner { padding: 10px 15px; gap: 10px; }
+      nav { width: 100%; gap: 10px; }
+      nav a:not(.btn) { font-size: 12px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.6px; }
+      .hero h1 { font-size: 25px; overflow-wrap: break-word; }
+      .hero p.lead { font-size: 14.5px; max-width: 100%; }
+      .form-box, .proof-box, .unlock-box, .price-card, .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <div class="logo">SV</div>
+      <div class="brand-txt">
+        <strong>SOVEREIGN VAULT AI</strong>
+        <span>mysovereignvault.com</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#evidence">Evidence Types</a>
+      <a href="#how-it-works">Under the Hood</a>
+      <a href="#sample">Sample Dossier</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#unlock">Unlock Stick</a>
+      <a class="btn btn-primary btn-sm" href="#request-stick">Request Free Test Stick</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> 100% AIR-GAPPED &bull; ABA FORMAL OPINION 512 READY</div>
+        <h1>Video, Audio &amp; Written Record Forensics — <span>Straight Off a USB Stick.</span></h1>
+        <p class="lead">
+          Cross-examine police bodycams, ATM &amp; retail CCTV, smartphone clips, and written reports <strong>100% offline</strong> on an everyday Windows PC. Zero cloud uploads. Zero IT setup. Zero per-minute transcription fees.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#request-stick">Request Free 5-Video Test Stick</a>
+          <a class="btn btn-outline" href="assets/Sovereign_Vault_Sample_Bodycam_Dossier.pdf" target="_blank" rel="noopener">Download Sample Dossier (PDF)</a>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-pill"><strong>0 Cloud Calls</strong> Strictly 127.0.0.1 loopback</div>
+          <div class="trust-pill"><strong>Plug &amp; Play USB</strong> Windows 10/11 (16 GB+ RAM)</div>
+          <div class="trust-pill"><strong>Click-to-Play</strong> Python quote verification</div>
+          <div class="trust-pill"><strong>EN | ES Bilingual</strong> 1-click Spanish UI &amp; exports</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/hero_usb_workbench.png" alt="Sovereign Vault AI Media Forensics USB 3.2 Workbench" />
+      </div>
+    </div>
+  </section>
+
+  <!-- EVIDENCE TYPES -->
+  <section id="evidence" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Built for Real-World Discovery — Not Just Clean Audio</h2>
+        <p>Drop a folder of mixed case media alongside written police reports, affidavits, or incident logs. Everything stays inside your firm's perimeter.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon-badge">&#128249;</div>
+          <h3>Police Bodycams &amp; Dashcams</h3>
+          <p>Syncs multi-officer recordings, extracts embedded Axon/GPX speed telemetry, and flags hearsay charging defects (<em>Crawford</em> / Rule 802) and missing radar locks.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge gold">&#127909;</div>
+          <h3>ATM, Retail &amp; Silent CCTV</h3>
+          <p>Handles <code>.avi</code>, <code>.wmv</code>, <code>.asf</code>, <code>.dav</code>, and <code>.ts</code> DVR exports. Automatically motion-indexes silent surveillance cameras so you jump straight to activity windows.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">&#128241;</div>
+          <h3>Smartphones, 911 &amp; Depositions</h3>
+          <p>Decodes iPhone/Android QuickTime GPS metadata, transcribes 911 calls, jail calls, voicemails, and video depositions offline in English or Spanish.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge gold">&#128196;</div>
+          <h3>Written Reports vs. Recordings</h3>
+          <p>Compares PDFs, Word docs, and affidavits line-by-line against synced transcripts—producing a 4-column Forensic Contradiction Matrix with exact <code>[File | P#:L#]</code> anchors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNDER THE HOOD -->
+  <section id="how-it-works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Under the Hood: Adversarial Local AI + Deterministic Verification</h2>
+        <p>Instead of trusting a single cloud chatbot, Sovereign Vault AI runs a verifiable, multi-role local pipeline built specifically for courtroom scrutiny.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. 3-Chair Adversarial Local Council</h3>
+          <p><strong>Chair 1 (Lead Counsel)</strong> hunts factual contradictions, hearsay admissions, and timeline clashes. <strong>Chair 2 (Opposing Counsel)</strong> stress-tests weak points. <strong>Chair 3 (The Bench)</strong> builds a structured 3-pass courtroom dossier.</p>
+        </div>
+        <div class="card">
+          <h3>2. Local Offline AI Vision</h3>
+          <p>Pause any video frame and click <strong>Inspect Frame</strong>—an offline local Vision model reads speed-limit signs, dashboard radar LEDs, timestamps, and scene details directly from the pixels.</p>
+        </div>
+        <div class="card">
+          <h3>3. Deterministic Quote Audit &amp; Click-to-Play</h3>
+          <p>Python deterministically checks every quoted statement against the verbatim transcript. Click any citation row to play that exact second in the original recording and confirm speaker identity.</p>
+        </div>
+        <div class="card">
+          <h3>4. "Ask Your Evidence" Offline Q&amp;A</h3>
+          <p>Type plain-English or Spanish follow-up questions across hours of video and written records using local SQLite FTS5 search—saving verified answers straight into your PDF &amp; Word dossier.</p>
+        </div>
+        <div class="card">
+          <h3>5. Hardware-Adaptive Auto-Pilot</h3>
+          <p>Automatically senses your Windows PC's RAM and GPU—running safely via resumable 16K Map-Reduce on everyday 16 GB laptops and accelerating to 64K wide-context on 64 GB workstations.</p>
+        </div>
+        <div class="card">
+          <h3>6. Court-Ready Exports (EN | ES)</h3>
+          <p>Export a verified <strong>PDF Dossier</strong>, editable <strong>Microsoft Word (.docx)</strong> motion draft, <strong>Excel</strong> citation matrix, and <strong>titled MP4 prosecutor clip reels</strong>—stamped with a SHA-256 Zero-Egress Certificate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE PROOF -->
+  <section id="sample" class="band">
+    <div class="wrap">
+      <div class="proof-box">
+        <div>
+          <div class="eyebrow">REAL ANONYMIZED CASE OUTPUT</div>
+          <h2 style="font-size:26px; color:#fff; margin-bottom:10px;">Inspect a Full Courtroom Defense Dossier Produced 100% Offline</h2>
+          <p style="color:#cbd5e1; font-size:14.5px;">
+            See what Sovereign Vault AI uncovered across 4 multi-officer police bodycams (2+ hours of footage): a direct <em>Crawford</em> hearsay charging admission, zero radar lock, catch-up speed kinematics, and frame-verified road signs—with zero bytes sent to the cloud.
+          </p>
+          <div class="proof-stats">
+            <div class="stat"><strong>4 Videos</strong><span>2+ hrs multi-officer BWC</span></div>
+            <div class="stat"><strong>0 Bytes</strong><span>Outbound cloud traffic</span></div>
+            <div class="stat"><strong>100%</strong><span>Click-to-Play anchored</span></div>
+          </div>
+          <a class="btn btn-teal" href="assets/Sovereign_Vault_Sample_Bodycam_Dossier.pdf" target="_blank" rel="noopener">Download Anonymized Sample Dossier (PDF)</a>
+        </div>
+        <div>
+          <img src="assets/architecture_layers.jpg" alt="Sovereign Vault AI Offline Architecture" style="width:100%; border-radius:10px; border:1px solid var(--border); display:block;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Try It on Your Own Case First — Zero Cloud Subscription</h2>
+        <p>Start with a free qualified 5-Video Offline Test Stick. One bodycam or CCTV case pays for the entire year.</p>
+      </div>
+      <div class="grid-3">
+        <div class="price-card">
+          <div>
+            <span class="tag">Try Risk-Free</span>
+            <h3>5-Video Offline Test Stick</h3>
+            <div class="price-val">$0 <small>Qualified Trial</small></div>
+            <ul class="price-list">
+              <li>Metallic 64 GB Dual USB-C/A 3.2 flash drive</li>
+              <li>5 unique audio/video files free (re-runs free)</li>
+              <li>Full 3-Chair AI, Vision, Click-to-Play &amp; EN|ES</li>
+              <li>Zero credit card required — 2-min active-case check</li>
+              <li>Evaluation banner removed instantly upon unlock</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" href="#request-stick">Request Free Test Stick</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="tag">Founding Beta — First 25 Firms</span>
+            <h3>Founding Annual License</h3>
+            <div class="price-val">$995 <small>/ year</small></div>
+            <ul class="price-list">
+              <li><strong>Unlimited videos, audio &amp; cases</strong> offline</li>
+              <li>Instant 1-line Ed25519 offline unlock key</li>
+              <li>Clean court-ready PDF &amp; Word (.docx) exports</li>
+              <li>Your Law Firm Name printed on every dossier</li>
+              <li>Includes all 2027 local AI &amp; feature updates</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="#request-stick">Claim Founding Beta Spot</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="tag">Standard &amp; Multi-Attorney</span>
+            <h3>Annual Firm License</h3>
+            <div class="price-val">$1,200 <small>/ year</small></div>
+            <ul class="price-list">
+              <li>Unlimited videos &amp; cases on 1 firm stick</li>
+              <li>Additional attorney sticks: <strong>$495 / yr</strong> each</li>
+              <li>Small Firm 4-Stick Pack: <strong>$2,495 / yr</strong></li>
+              <li>Conflict Panel / Public Defender rate available</li>
+              <li>0 cloud calls forever • ABA Opinion 512 ready</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" href="#unlock">Unlock Existing Stick</a>
+        </div>
+      </div>
+      <p style="text-align:center; color:var(--muted); font-size:12.5px; margin-top:18px;">
+        <strong>System Requirement:</strong> Windows 10/11 (64-bit) with <strong>16 GB RAM minimum</strong> (32 GB / 64 GB or NVIDIA GPU recommended for fastest multi-video runs).
+      </p>
+    </div>
+  </section>
+
+  <!-- REQUEST FREE TEST STICK FORM -->
+  <section id="request-stick" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Request Your Free 5-Video Offline Test Stick</h2>
+        <p>No credit card. Tell us about your active case so we can confirm compatibility and ship a signed 64 GB USB 3.2 Test Stick directly to your office.</p>
+      </div>
+      <div class="form-box">
+        <form id="stickForm" onsubmit="submitStickRequest(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Your Name *</label>
+              <input id="fName" required placeholder="Jane Smith, Esq." />
+            </div>
+            <div class="field">
+              <label for="fFirm">Law Firm / Organization *</label>
+              <input id="fFirm" required placeholder="Smith Defense Group LLP" />
+            </div>
+            <div class="field">
+              <label for="fEmail">Work Email *</label>
+              <input id="fEmail" type="email" required placeholder="jane@smithdefense.com" />
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone / Text *</label>
+              <input id="fPhone" required placeholder="(555) 234-5678" />
+            </div>
+            <div class="field">
+              <label for="fPractice">Primary Practice / Focus *</label>
+              <select id="fPractice" required>
+                <option value="Criminal Defense / DUI">Criminal Defense / DUI</option>
+                <option value="Personal Injury / Premises CCTV">Personal Injury / Premises CCTV</option>
+                <option value="Civil Rights / Section 1983">Civil Rights / Section 1983</option>
+                <option value="Public Defender / Conflict Counsel">Public Defender / Conflict Counsel</option>
+                <option value="Private Investigator / Insurance SIU">Private Investigator / Insurance SIU</option>
+                <option value="Trucking / Post-Crash Defense">Trucking / Post-Crash Defense</option>
+                <option value="External Workplace / HR Investigations">External Workplace / HR Investigations</option>
+                <option value="Other Litigation">Other Litigation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fRam">Office Windows PC Specs *</label>
+              <select id="fRam" required>
+                <option value="Windows 10/11 — 16 GB RAM">Windows 10/11 — 16 GB RAM</option>
+                <option value="Windows 10/11 — 32 GB RAM">Windows 10/11 — 32 GB RAM</option>
+                <option value="Windows 10/11 — 64 GB+ / NVIDIA GPU">Windows 10/11 — 64 GB+ / NVIDIA GPU</option>
+                <option value="Not sure yet">Not sure — please help me check</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fAddress">Office Shipping Address (for the 64 GB USB 3.2 Stick) *</label>
+              <input id="fAddress" required placeholder="123 Main St, Suite 400, St. George, UT 84770" />
+            </div>
+            <div class="field full">
+              <label for="fCase">Brief Note on the Evidence You Plan to Test (No Confidential Names)</label>
+              <textarea id="fCase" rows="2" placeholder="e.g., 4 police bodycam videos + citation report, or retail store slip-and-fall CCTV..."></textarea>
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input id="chkCase" type="checkbox" required />
+            <span>I confirm I have an active video/audio case ready to test and a Windows 10/11 PC (16 GB RAM minimum recommended).</span>
+          </label>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px;">
+            <button type="submit" class="btn btn-primary">Send Test Stick Request</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyRequestText()">Copy Request to Clipboard</button>
+            <span id="formStatus" style="font-size:13px; color:var(--teal);"></span>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:10px;">
+            Prefer direct contact? Email <a href="mailto:info@mysovereignvault.com">info@mysovereignvault.com</a> or call/text <strong>(720) 720-4597</strong>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNLOCK EXISTING STICK -->
+  <section id="unlock">
+    <div class="wrap">
+      <div class="unlock-box">
+        <div class="eyebrow" style="color:var(--gold); border-color:rgba(245,183,49,0.4); background:rgba(245,183,49,0.1);">ALREADY TESTING A STICK?</div>
+        <h2 style="font-size:25px; color:#fff; margin-bottom:6px;">Unlock Your Annual Firm License 100% Offline</h2>
+        <p style="color:#cbd5e1; font-size:14.5px;">No cloud activation. No internet connection required on your office PC.</p>
+        <div class="steps-3">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 style="font-size:15px; margin-bottom:5px; color:#fff;">Copy Your Stick ID</h3>
+            <p style="font-size:13px; color:#cbd5e1;">Click the <strong>Unlock</strong> pill in the top bar of Sovereign Vault to copy your unique ID (e.g., <code>SV-USB-0001</code>).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 style="font-size:15px; margin-bottom:5px; color:#fff;">Send Stick ID + Firm Name</h3>
+            <p style="font-size:13px; color:#cbd5e1;">Email <a href="mailto:info@mysovereignvault.com?subject=Unlock%20Sovereign%20Vault%20Test%20Stick">info@mysovereignvault.com</a> or text <strong>(720) 720-4597</strong> with your Stick ID and Law Firm Name for your invoice link.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 style="font-size:15px; margin-bottom:5px; color:#fff;">Paste Key &amp; Re-Export Clean</h3>
+            <p style="font-size:13px; color:#cbd5e1;">Paste your signed <code>SV1....</code> key into the app. Unlimited videos unlock instantly and your trial dossier re-exports court-ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <strong style="color:#fff; font-size:15px;">Sovereign Vault AI — Media Forensics Edition</strong><br />
+        <span>Website: <a href="https://mysovereignvault.com">mysovereignvault.com</a> &bull; 100% Air-Gapped Legal Discovery Workbench</span>
+      </div>
+      <div style="text-align:right;">
+        <strong style="color:#fff;">Jeffrey A. Stanley, Founder</strong><br />
+        <a href="mailto:info@mysovereignvault.com">info@mysovereignvault.com</a> &bull; (720) 720-4597
+      </div>
+    </div>
+    <div class="disclaimer">
+      Attorney Work Product &amp; Verification Notice: Sovereign Vault AI — Media Forensics is a 100% local discovery triage and forensic cross-examination workbench (0 cloud calls). Automated transcripts, motion alerts, and AI findings are investigative aids and do not constitute legal advice. Counsel must verify all quoted statements, speaker attributions, and timestamps directly against the raw original recordings prior to court filing.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Optional: To receive silent background form submissions without opening an email client,
+  // create a free endpoint at https://formspree.io or https://web3forms.com and paste the URL below:
+  const FORM_ENDPOINT = "";
+
+  function buildSummary() {
+    return [
+      "Sovereign Vault AI — Free 5-Video Test Stick Request (mysovereignvault.com)",
+      "-------------------------------------------------------------------------",
+      "Name         : " + document.getElementById("fName").value.trim(),
+      "Firm / Org   : " + document.getElementById("fFirm").value.trim(),
+      "Email        : " + document.getElementById("fEmail").value.trim(),
+      "Phone        : " + document.getElementById("fPhone").value.trim(),
+      "Practice Area: " + document.getElementById("fPractice").value,
+      "Windows PC   : " + document.getElementById("fRam").value,
+      "Shipping Addr: " + document.getElementById("fAddress").value.trim(),
+      "Active Case  : " + (document.getElementById("fCase").value.trim() || "(Not specified)"),
+    ].join("\n");
+  }
+
+  async function submitStickRequest(e) {
+    e.preventDefault();
+    const st = document.getElementById("formStatus");
+    const body = buildSummary();
+    if (FORM_ENDPOINT) {
+      st.textContent = "Submitting request...";
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("fName").value.trim(),
+            firm: document.getElementById("fFirm").value.trim(),
+            email: document.getElementById("fEmail").value.trim(),
+            phone: document.getElementById("fPhone").value.trim(),
+            practice: document.getElementById("fPractice").value,
+            pc: document.getElementById("fRam").value,
+            address: document.getElementById("fAddress").value.trim(),
+            case_note: document.getElementById("fCase").value.trim(),
+          }),
+        });
+        if (res.ok) {
+          st.style.color = "#4ade80";
+          st.textContent = "Request received! Jeff will follow up shortly to confirm shipment.";
+          document.getElementById("stickForm").reset();
+          return;
+        }
+      } catch (err) {}
+    }
+    const subj = encodeURIComponent("Free 5-Video Test Stick Request — " + document.getElementById("fFirm").value.trim());
+    const mailUrl = "mailto:info@mysovereignvault.com?subject=" + subj + "&body=" + encodeURIComponent(body);
+    window.location.href = mailUrl;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(body).catch(() => {});
+    }
+    st.style.color = "#5eead4";
+    st.textContent = "Opened your email app with request pre-filled (also copied to clipboard).";
+  }
+
+  function copyRequestText() {
+    const body = buildSummary();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(body);
+    }
+    const st = document.getElementById("formStatus");
+    st.style.color = "#f5b731";
+    st.textContent = "Copied! Paste into an email to info@mysovereignvault.com or text (720) 720-4597.";
+  }
+</script>
+</body>
+</html>

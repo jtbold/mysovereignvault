@@ -1,0 +1,27 @@
+GITHUB PAGES + GODADDY DEPLOY GUIDE — mysovereignvault.com
+==========================================================
+
+1. PUSH THIS FOLDER TO A NEW GITHUB REPO (e.g., mysovereignvault):
+   - Create a public GitHub repo named "mysovereignvault"
+   - Upload/push all files inside this folder (index.html, CNAME, .nojekyll, assets\)
+   - In GitHub repo -> Settings -> Pages:
+       Source: Deploy from a branch -> main / (root) -> Save
+       Custom domain: mysovereignvault.com (auto-loaded from the CNAME file!)
+       Check "Enforce HTTPS" once DNS propagates (~5-15 min)
+
+2. ADD THESE 5 DNS RECORDS IN GODADDY (My Products -> mysovereignvault.com -> DNS):
+   Type   | Name | Value
+   -------|------|-------------------------------
+   A      | @    | 185.199.108.153
+   A      | @    | 185.199.109.153
+   A      | @    | 185.199.110.153
+   A      | @    | 185.199.111.153
+   CNAME  | www  | <YOUR-GITHUB-USERNAME>.github.io
+
+   (Delete any default GoDaddy "Parked" A record on @ first.)
+
+3. OPTIONAL SILENT FORM SUBMISSIONS (NO EMAIL POPUP):
+   - Create a free account at https://formspree.io (free tier = 50 leads/mo)
+   - Paste your Formspree endpoint URL into `const FORM_ENDPOINT = "..."` near
+     the bottom of index.html so Test Stick requests email straight to
+     info@mysovereignvault.com automatically!
